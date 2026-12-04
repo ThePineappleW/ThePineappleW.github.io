@@ -72,8 +72,8 @@ Please do not look at this page until you have made an honest effort to complete
 <ol type="1">
 <li><a href="#day-1">Day 1</a></li>
 </ol>
-<p><br></p>
 <hr />
+<p><br></p>
 <section id="day-1" class="level1">
 <h1>Day 1</h1>
 <p><a href="https://adventofcode.com/2026/day/1">Puzzle link</a><br />
@@ -101,6 +101,53 @@ Please do not look at this page until you have made an honest effort to complete
 <p>Now, we can alter the selection process by passing a value directly:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>most_common(TESTCASE)                   <span class="co"># =&gt; 186276</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>most_common(TESTCASE, <span class="bu">slice</span>(<span class="op">-</span><span class="dv">3</span>, <span class="va">None</span>))  <span class="co"># =&gt; 193050</span></span></code></pre></div>
+<hr />
+<p><br></p>
+</section>
+</section>
+<section id="day-2" class="level1">
+<h1>Day 2</h1>
+<p><a href="https://adventofcode.com/2026/day/2">Puzzle Link</a><br />
+[Solution] (https://github.com/ThePineappleW/AdventOfCode/blob/main/src/2026/day2.py)</p>
+<section id="python-1" class="level3">
+<h3>Python</h3>
+<p>Today’s puzzle is more creative. There is a “path” of colors, in rainbow order, which repeats infinitely. A robot is given a program consisting of a sequence of colors. It jumps down the sequence to the next appearance of each color.
+In Part 1, our task is to compute the total distance the robot travels down the path over the course of a program.</p>
+<p>The intuitive approach is to simply follow the robot down the path, counting each color we pass.
+However, we can be more efficient. We know that the path consists of the same sequence repeated infinitely, and that each color appears in the sequence only once.</p>
+<p>With these assumptions, we can implement a <em>comparator</em> which consumes two colors and returns the distance between them.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> color_distance(c1: <span class="bu">str</span>, c2: <span class="bu">str</span>, path: <span class="bu">str</span> <span class="op">=</span> <span class="st">&quot;roygbv&quot;</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    idx1 <span class="op">=</span> path.index(c1)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    idx2 <span class="op">=</span> path.index(c2)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> idx2 <span class="op">&gt;</span> idx1:</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> idx2 <span class="op">-</span> idx1</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">len</span>(path) <span class="op">-</span> (idx1 <span class="op">-</span> idx2)</span></code></pre></div>
+<p>Note that this comparator is <em>not</em> commutative, in order to account for the single direction of movement. When <code>idx2 &gt; idx1</code>, we are moving forward within a single instance of the sequence, so we can just subtract the indices. But when <code>idx2 &lt; idx1</code>, we need to loop around into the next repetition.</p>
+<p>With this function implemented, we can simply iterate over the colors in the program, recording the size of the jump we make at each step.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> total_distance(program: Iterable[<span class="bu">str</span>], starting_color<span class="op">=</span><span class="st">&quot;r&quot;</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    distance <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    current <span class="op">=</span> starting_color</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> target <span class="kw">in</span> program:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        distance <span class="op">+=</span> color_distance(current, target)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        current <span class="op">=</span> target</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> distance</span></code></pre></div>
+<p>Success!</p>
+<p>Part 2 of the problem doesn’t change the underlying model, it just changes how we should interpret the program. Instead of tracing the execution, we need to compute the maximum distance possible by re-ordering the colors.</p>
+<p>We still start at <code>r</code>, so the longest possible first jump is to the following <code>r</code>, since it takes a complete repetition of the sequence. In lieu of an <code>r</code> instruction, the next longest jump is to <code>b</code>, and so on.</p>
+<p>For the sample input <code>rybryb</code>, the optimal re-ordering is <code>rrbbyy</code>. Similar colors are grouped together, as the jump between them is the length of the entire sequence. The key observation is that the re-ordered program is <em>sorted</em> in terms of distance from the starting color: <code>r</code> is the farthest from <code>r</code>, followed by <code>b</code>, and then by <code>y</code>.</p>
+<p>Luckily, our comparator makes sorting easy. We can simply supply it as the <code>key</code> argument to <code>sorted()</code>. Note that <code>reverse</code> needs to be true in order to get descending order.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> optimal_distance(program: <span class="bu">str</span>, starting_color<span class="op">=</span><span class="st">&quot;r&quot;</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    new_program <span class="op">=</span> <span class="bu">sorted</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        program,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        key<span class="op">=</span><span class="kw">lambda</span> c: color_distance(starting_color, c),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        reverse<span class="op">=</span><span class="va">True</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total_distance(new_program, starting_color)</span></code></pre></div>
+<p>Once the program is sorted, we can just re-use <code>total_distance</code> from Part 1 without modification.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>total_distance(<span class="st">&quot;obbvb&quot;</span>)     <span class="co"># =&gt; 16</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>optimal_distance(<span class="st">&quot;rybryb&quot;</span>)  <span class="co"># =&gt; 32</span></span></code></pre></div>
 <hr />
 </section>
 </section>
