@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emery Jacobowitz - Advent of Code 2026 Solutions</title>
+    <link rel="stylesheet" href="../css/default.css" />
+    <link rel="stylesheet" href="../css/syntax.css" />
+    <link rel="stylesheet" href="../css/crosswords.css" />
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script type="text/javascript" src="../js/searchbar.js"></script>
+    <script>
+      // Triple-click to highlight code blocks. Stolen from Eric Wastl (adventofcode.com).
+      window.addEventListener("click", function (e, s, r) {
+        if (e.detail === 3) {
+          const codeElement = e.target.closest("pre");
+          console.log(e.target);
+          console.log(codeElement);
+          console.log("\n");
+          if (codeElement) {
+            s = window.getSelection();
+            s.removeAllRanges();
+            r = document.createRange();
+            r.selectNodeContents(codeElement);
+            s.addRange(r);
+          }
+        }
+      });
+    </script>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"><link rel="shortcut icon" href="../images/favicons/favicon32.png"><link rel="apple-touch-icon-precomposed" sizes="144x144" href="../images/favicons/favicon144.png"><link rel="apple-touch-icon-precomposed" sizes="114x114" href="../images/favicons/favicon114.png"><link rel="apple-touch-icon-precomposed" sizes="72x72" href="../images/favicons/favicon72.png"><link rel="apple-touch-icon-precomposed" sizes="57x57" href="../images/favicons/favicon57.png">
+  </head>
+  <body>
+    <header style="
+        display: grid;
+        grid-template-columns: 4fr 10fr 1fr 1fr;
+        grid-template-areas: &quot;logo nav . search &quot;;
+      ">
+      <div class="logo" style="grid-area: logo">
+        <a href="../"> Emery Jacobowitz </a>
+      </div>
+      <nav style="grid-area: nav">
+        <!-- <a href="/">Home</a> -->
+        <a href="../blog.html">Blog</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../puzzles.html">Puzzles</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <div class="searchbar-container" style="grid-area: search">
+        <form action="/search.html" method="get" style="display: flex">
+  <input type="text" name="q" placeholder="Search..." autocomplete="off" style="min-width: 20px; flex: 1 1 auto" />
+  <button type="submit">🔎︎</button>
+</form>
+
+      </div>
+    </header>
+
+    <main role="main"><article>
+    <section class="header">
+        <h1>Advent of Code 2026 Solutions</h1>
+        December  1, 2026
+        
+    </section>
+    <section>
+        <p>It’s that time of year again. This page describes my solutions for the 2026 <a href="https://adventofcode.com">Advent of Code</a> puzzles, of which there are 12 of increasing difficulty.</p>
+<p>I’ll be updating this blog post with my solutions for each of the puzzles.<br />
+<strong>There will be spoilers</strong>.<br />
+Please do not look at this page until you have made an honest effort to complete the puzzles yourself.</p>
+<p>My implementations for this and prior years are available on <a href="https://github.com/ThePineappleW/AdventOfCode">GitHub</a>.</p>
+<p>As in the past, I will not use any coding assistants for AOC, and I recommend you don’t, either. This isn’t out of nobility—it just isn’t as fun when Claude solves the puzzles for you.</p>
+<p><br></p>
+<ol type="1">
+<li><a href="#day-1">Day 1</a></li>
+</ol>
+<p><br></p>
+<hr />
+<section id="day-1" class="level1">
+<h1>Day 1</h1>
+<p><a href="https://adventofcode.com/2026/day/1">Puzzle link</a><br />
+<a href="https://github.com/ThePineappleW/AdventOfCode/blob/main/src/2026/day1.py">Solution</a></p>
+<section id="python" class="level3">
+<h3>Python</h3>
+<p>Part 1 of the puzzle is simple: given a list of integers, pick the three most common and multiply them.</p>
+<p>This sounds like a job for a trusty <a href="https://docs.python.org/3/library/collections.html#collections.Counter"><code>Counter</code></a>, using the <code>most_common()</code> method to grab the top 3 items. Let’s parameterize this as <code>n</code> in case we need to change that later.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> most_common(ids: Iterable[<span class="bu">int</span>], n: <span class="bu">int</span> <span class="op">=</span> <span class="dv">3</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Computes the product of the n most common IDs.&quot;&quot;&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    counter <span class="op">=</span> Counter(ids)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    common_items <span class="op">=</span> [id_ <span class="cf">for</span> (id_, _) <span class="kw">in</span> counter.most_common(n)]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.prod(common_items)</span></code></pre></div>
+<p>Remember that <code>most_common()</code> returns pairs of <code>(item, count)</code>, so they need to be unpacked to ignore the counts.</p>
+<p>Success!</p>
+<p>Part 2 asks for the 3 <em>least</em> common items instead. Unfortunately we can’t just plug in <code>n = -3</code>, so we’ll need to apply the indexing <em>after</em> retrieving the sorted items from the <code>Counter</code>.</p>
+<p>We really want to abstract over the slicing behavior, not the raw number. That is, we want to toggle between <code>common_items[:n]</code> and <code>common_items[n:]</code>. We can’t do this by only changing the value of <code>n</code>.</p>
+<p>Luckily, Python offers a built-in way to do this, via a <code>slice</code> object. This type of object is generated under the hood whenever you index a list like this <code>a[start:stop:step]</code>, but you can also construct one manually and use <em>it</em> to index a list.</p>
+<p>With this in mind, we can update the function to take a <code>slice</code>, not a position, as the parameter:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> most_common(ids: Iterable[<span class="bu">int</span>], index: <span class="bu">slice</span> <span class="op">=</span> <span class="bu">slice</span>(<span class="dv">3</span>)) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Computes the product of the most common IDs specified by index.&quot;&quot;&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    counter <span class="op">=</span> Counter(ids)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    common_items <span class="op">=</span> [id_ <span class="cf">for</span> (id_, _) <span class="kw">in</span> counter.most_common()]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.prod(common_items[index])</span></code></pre></div>
+<p>Now, we can alter the selection process by passing a value directly:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>most_common(TESTCASE)                   <span class="co"># =&gt; 186276</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>most_common(TESTCASE, <span class="bu">slice</span>(<span class="op">-</span><span class="dv">3</span>, <span class="va">None</span>))  <span class="co"># =&gt; 193050</span></span></code></pre></div>
+<hr />
+</section>
+</section>
+    </section>
+</article>
+</main>
+
+    <footer>
+      Site proudly generated by
+      <a href="http://jaspervdj.be/hakyll">Hakyll</a>
+    </footer>
+  </body>
+  <script type="text/javascript" src="../js/interlinear.js"></script>
+  <script type="text/javascript" src="../js/mtg.js"></script>
+</html>

@@ -3,3 +3,5 @@ _cache/
 drafts/
 .vscode/
 build.sh
+
+.idea/
