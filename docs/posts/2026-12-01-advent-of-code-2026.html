@@ -68,14 +68,20 @@
 Please do not look at this page until you have made an honest effort to complete the puzzles yourself.</p>
 <p>My implementations for this and prior years are available on <a href="https://github.com/ThePineappleW/AdventOfCode">GitHub</a>.</p>
 <p>As in the past, I will not use any coding assistants for AOC, and I recommend you don’t, either. This isn’t out of nobility—it just isn’t as fun when Claude solves the puzzles for you.</p>
-<p><br></p>
+<section id="table-of-contents" class="level2">
+<h2>Table of Contents</h2>
 <ol type="1">
-<li><a href="#day-1">Day 1</a></li>
-<li><a href="#day-2">Day 2</a></li>
-<li><a href="#day-3">Day 3</a></li>
+<li><a href="#day-1">Day 1</a><br />
+</li>
+<li><a href="#day-2">Day 2</a><br />
+</li>
+<li><a href="#day-3">Day 3</a><br />
+</li>
+<li><a href="#day-4">Day 4</a></li>
 </ol>
 <hr />
 <p><br></p>
+</section>
 <section id="day-1" class="level1">
 <h1>Day 1</h1>
 <p><a href="https://adventofcode.com/2026/day/1">Puzzle link</a><br />
@@ -103,6 +109,7 @@ Please do not look at this page until you have made an honest effort to complete
 <p>Now, we can alter the selection process by passing a value directly:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>most_common(TESTCASE)                   <span class="co"># =&gt; 186276</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>most_common(TESTCASE, <span class="bu">slice</span>(<span class="op">-</span><span class="dv">3</span>, <span class="va">None</span>))  <span class="co"># =&gt; 193050</span></span></code></pre></div>
+<p><a href="#table-of-contents">Back to top</a></p>
 <hr />
 <p><br></p>
 </section>
@@ -150,6 +157,7 @@ However, we can be more efficient. We know that the path consists of the same se
 <p>Once the program is sorted, we can just re-use <code>total_distance</code> from Part 1 without modification.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>total_distance(<span class="st">&quot;obbvb&quot;</span>)     <span class="co"># =&gt; 16</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>optimal_distance(<span class="st">&quot;rybryb&quot;</span>)  <span class="co"># =&gt; 32</span></span></code></pre></div>
+<p><a href="#table-of-contents">Back to top</a></p>
 <hr />
 <p><br></p>
 </section>
@@ -160,7 +168,7 @@ However, we can be more efficient. We know that the path consists of the same se
 <a href="https://github.com/ThePineappleW/AdventOfCode/blob/main/src/2026/day3.py">Solution</a></p>
 <section id="python-2" class="level3">
 <h3>Python</h3>
-<p>Today’s puzzle is the first grid-world input the year. We are given a map of a forest, where each <code>#</code> is a tree and each <code>.</code> is an empty space. Our goal is to compute the total number of squares that can be constructed using a tree for each corner.</p>
+<p>Today’s puzzle is the first grid-world input of the year. We are given a map of a forest, where each <code>#</code> is a tree and each <code>.</code> is an empty space. Our goal is to compute the total number of squares that can be constructed using a tree for each corner.</p>
 <p>Part 1 asks us to consider only trees that are aligned to the grid axes, while Part 2 includes <em>all</em> squares, even those that are rotated relative to the axes.</p>
 <p>My initial solution was efficient for Part 1, but failed to generalize, so I re-wrote it entirely for Part 2 (sacrificing my <span class="math inline">\(\Delta\)</span> time in the process). Therefore, I will present the generalized solution first, and will then discuss how to constrain it for Part 1.</p>
 <p>First on the agenda is parsing the input. We don’t actually need the entire grid; we can just treat the problem as a collection of points (trees) on a 2D plane.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
@@ -246,7 +254,88 @@ Our task is to determine if these two points actually do make up a square by fin
 <p>Let’s try it out:</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>count_squares(TESTCASE)                 <span class="co"># =&gt; 5</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>count_squares(TESTCASE, rotate<span class="op">=</span><span class="va">True</span>)    <span class="co"># =&gt; 6</span></span></code></pre></div>
+<p><a href="#table-of-contents">Back to top</a></p>
 <hr />
+<p><br></p>
+</section>
+</section>
+<section id="day-4" class="level1">
+<h1>Day 4</h1>
+<p><a href="https://adventofcode.com/2026/day/4">Puzzle Link</a><br />
+<a href="https://github.com/ThePineappleW/AdventOfCode/blob/main/src/2026/day4.py">Solution</a></p>
+<section id="python-3" class="level3">
+<h3>Python</h3>
+<p>Day 4 is a refreshingly creative puzzle. We are given a a barcode consisting of the same rainbow colors as the path from <a href="#day-2">Day 2</a>, plus wildcards.</p>
+<p>For example:</p>
+<pre><code>o??v???y</code></pre>
+<p>Part 1 asks us to find the shortest set of colors which, when repeated, reproduce the entire barcode. Wildcards can be filled by any color. In the above example, the minimal code is of length <span class="math inline">\(5\)</span>, repeated twice, such as <code>ovyvo</code>.</p>
+<p>We can see how this minimal code lines up with the example:</p>
+<pre><code>Target:  o ? ? v ?  ? ? y
+         | | | | |  | | |
+Minimal: o v y v o  o v y v o</code></pre>
+<p>In fact, since the first <code>v</code> in the minimal code only ever lines up with a wildcard, it could really be any color. Also, note that the length of the minimal code does not have to evenly divide the length of the target barcode—the puzzle specifies that the sequence gets trimmed to account for this.</p>
+<p>To get the puzzle solution, we need to compute the length of the minimal codes for a list of barcodes, and add them up.</p>
+<p>To solve this problem, let’s think about how to verify that a minimal code matches an input. Using the above example, let’s consider a code with length <span class="math inline">\(2\)</span>. We can divide the target code into segments of <span class="math inline">\(2\)</span> colors, each of which has to match the minimal code.</p>
+<p><span class="math display">\[\underbrace{\texttt{o ?}}_{\text{1}}\quad\underbrace{\texttt{? v}}_{\text{2}}\quad\underbrace{\texttt{? ?}}_{\text{3}}\quad\underbrace{\texttt{? y}}_{\text{4}}\]</span></p>
+<p>It must be possible to represent each segment with the minimal code. If a single slot must be able to produce two different colors, a code of this length is impossible. We can easily check this by stacking the segments and comparing the colors within the columns.</p>
+<p><span class="math display">\[
+\begin{array}{@{}c@{\hspace{4pt}}c@{}}
+  \fbox{$\begin{array}{@{}c@{}} \texttt{o} \\ \texttt{?} \\ \texttt{?} \\ \texttt{?} \end{array}$} &amp;
+  \begin{array}{@{}c@{\hspace{6pt}}c@{}}
+    \texttt{?} \\
+    \texttt{v} \\
+    \texttt{?} \\
+    \texttt{y}
+  \end{array}
+\end{array}
+\]</span></p>
+<p>The first column is OK, since there is only one required color: <code>o</code>. The second column is where we run into trouble:</p>
+<p><span class="math display">\[
+\begin{array}{@{}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+  \begin{array}{@{}c@{}}
+    \texttt{o} \\
+    \texttt{?} \\
+    \texttt{?} \\
+    \texttt{?}
+  \end{array} &amp;
+  \fbox{$\begin{array}{@{}c@{}} \texttt{?} \\ \texttt{v} \\ \texttt{?} \\ \texttt{y}\end{array}$}
+\end{array}
+\]</span></p>
+<p>We can’t capture both <code>v</code> and <code>y</code> with a single color, therefore the minimal code cannot have length <span class="math inline">\(2\)</span>!</p>
+<p>This verification process is generalizable for any proposed minimal code length <span class="math inline">\(n\)</span>. Iterating through values of <span class="math inline">\(n\)</span> starting from <span class="math inline">\(1\)</span>, we find that all of them fail on this input until <span class="math inline">\(n = 5\)</span>.</p>
+<p><span class="math display">\[
+\begin{array}{@{}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+  \begin{array}{@{}c@{}}
+    \texttt{o ? ? v ?} \\
+    \texttt{? ? y ? ?}
+  \end{array} &amp;
+\end{array}
+\]</span></p>
+<p>Each column consists of unique values. Note that the <code>y</code> is the last color in the original input, but we can always pad out the sequence with wildcards to make the comparison easier.</p>
+<p>Now that we have a guess-and-check algorithm, we can implement it in Python!</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> minimal_instructions(barcode: Sequence[<span class="bu">str</span>]) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(barcode)):</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>        batches <span class="op">=</span> zip_longest(<span class="op">*</span>batched(barcode, n<span class="op">=</span>n), fillvalue<span class="op">=</span>WILDCARD)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> batch <span class="kw">in</span> batches:</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>            unique <span class="op">=</span> <span class="bu">set</span>(batch) <span class="op">-</span> {WILDCARD}</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="bu">len</span>(unique) <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>                <span class="cf">break</span>  <span class="co"># Load-bearing break. Failing fast reduces runtime by 10x.</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> n</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">len</span>(barcode)</span></code></pre></div>
+<p>Let’s walk through this function.</p>
+<p>The outer loop searches through minimal code candidates of length <code>n</code>, one at a time.</p>
+<p>First, we use <code>itertools.batched</code> to split the input barcode into segments of length <code>n</code>, making up the rows of the table. We then use <code>itertools.zip_longest</code> to transpose the table, so that <code>batches</code> contains a list of all the columns. We need to use <code>zip_longest</code> instead of the standard <code>zip</code> because the latter will terminate once one of the rows runs out of values, and we want to pad them all to the same length instead.</p>
+<p>The inner loop verifies that a solution is correct. Each <code>batch</code> represents one column.
+By converting the column to a set and removing the wildcard, we can count the number of different colors in the slot. If there is more than one color, we <code>break</code>, deciding that the minimal code is longer than <code>n</code> colors.</p>
+<p>If each of the columns only contains a single color, the inner loop will terminate, running the <code>else</code> clause to return the length of the minimal code. If we fail to find a single minimal code, the fall-back is just the length of the original input. For <code>roygbv</code>, the minimal code is identical to the input, so the answer is simply <code>6</code>.</p>
+<p>Success!</p>
+<p>Part 2 is incredibly simple, asking us to treat the entire puzzle input as a single barcode, instead of many small ones. Since our algorithm is efficient, we don’t have to make any changes to it. Only the parser needs to change to return a singleton list of the one long barcode.</p>
+<p>The worst-case time complexity of this algorithm is <span class="math inline">\(O(n^2)\)</span>, since we have to iterate over the entire input for every value of <span class="math inline">\(n\)</span>. However, it ends up being speedy in practice because most of the given barcodes have minimal codes much shorter than their lengths.
+The <code>break</code> statement also helps, as we don’t need to loop over then entire table once we know that an early column rules out a certain code.</p>
 </section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
