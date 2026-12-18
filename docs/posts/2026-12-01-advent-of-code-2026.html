@@ -68,6 +68,9 @@
 Please do not look at this page until you have made an honest effort to complete the puzzles yourself.</p>
 <p>My implementations for this and prior years are available on <a href="https://github.com/ThePineappleW/AdventOfCode">GitHub</a>.</p>
 <p>As in the past, I will not use any coding assistants for AOC, and I recommend you don’t, either. This isn’t out of nobility—it just isn’t as fun when Claude solves the puzzles for you.</p>
+<blockquote>
+<p>Check out <a href="https://www.thejacobkline.com/#/blog/aoc">my buddy Jacob’s solutions</a> for alternative views on the problems, and use his contact form to tell him why my solutions are better.</p>
+</blockquote>
 <section id="table-of-contents" class="level2">
 <h2>Table of Contents</h2>
 <ol type="1">
@@ -78,6 +81,7 @@ Please do not look at this page until you have made an honest effort to complete
 <li><a href="#day-3">Day 3</a><br />
 </li>
 <li><a href="#day-4">Day 4</a></li>
+<li><a href="#day-5">Day 5</a></li>
 </ol>
 <hr />
 <p><br></p>
@@ -85,7 +89,7 @@ Please do not look at this page until you have made an honest effort to complete
 <section id="day-1" class="level1">
 <h1>Day 1</h1>
 <p><a href="https://adventofcode.com/2026/day/1">Puzzle link</a><br />
-<a href="https://github.com/ThePineappleW/AdventOfCode/blob/main/src/2026/day1.py">Solution</a></p>
+<a href="https://github.com/ThePineappleW/AdventOfCode/blob/c1d4272dc763de3ea5dda615a80523c584ec10e3/src/aoc/y2026/day1.py">Solution</a></p>
 <section id="python" class="level3">
 <h3>Python</h3>
 <p>Part 1 of the puzzle is simple: given a list of integers, pick the three most common and multiply them.</p>
@@ -117,7 +121,7 @@ Please do not look at this page until you have made an honest effort to complete
 <section id="day-2" class="level1">
 <h1>Day 2</h1>
 <p><a href="https://adventofcode.com/2026/day/2">Puzzle Link</a><br />
-<a href="https://github.com/ThePineappleW/AdventOfCode/blob/main/src/2026/day2.py">Solution</a></p>
+<a href="https://github.com/ThePineappleW/AdventOfCode/blob/c1d4272dc763de3ea5dda615a80523c584ec10e3/src/aoc/y2026/day2.py">Solution</a></p>
 <section id="python-1" class="level3">
 <h3>Python</h3>
 <p>Today’s puzzle is more creative. There is a “path” of colors, in rainbow order, which repeats infinitely. A robot is given a program consisting of a sequence of colors. It jumps down the sequence to the next appearance of each color.
@@ -165,7 +169,7 @@ However, we can be more efficient. We know that the path consists of the same se
 <section id="day-3" class="level1">
 <h1>Day 3</h1>
 <p><a href="https://adventofcode.com/2026/day/3">Puzzle Link</a><br />
-<a href="https://github.com/ThePineappleW/AdventOfCode/blob/main/src/2026/day3.py">Solution</a></p>
+<a href="https://github.com/ThePineappleW/AdventOfCode/blob/c1d4272dc763de3ea5dda615a80523c584ec10e3/src/aoc/y2026/day3.py">Solution</a></p>
 <section id="python-2" class="level3">
 <h3>Python</h3>
 <p>Today’s puzzle is the first grid-world input of the year. We are given a map of a forest, where each <code>#</code> is a tree and each <code>.</code> is an empty space. Our goal is to compute the total number of squares that can be constructed using a tree for each corner.</p>
@@ -262,7 +266,7 @@ Our task is to determine if these two points actually do make up a square by fin
 <section id="day-4" class="level1">
 <h1>Day 4</h1>
 <p><a href="https://adventofcode.com/2026/day/4">Puzzle Link</a><br />
-<a href="https://github.com/ThePineappleW/AdventOfCode/blob/main/src/2026/day4.py">Solution</a></p>
+<a href="https://github.com/ThePineappleW/AdventOfCode/blob/c1d4272dc763de3ea5dda615a80523c584ec10e3/src/aoc/y2026/day4.py">Solution</a></p>
 <section id="python-3" class="level3">
 <h3>Python</h3>
 <p>Day 4 is a refreshingly creative puzzle. We are given a a barcode consisting of the same rainbow colors as the path from <a href="#day-2">Day 2</a>, plus wildcards.</p>
@@ -336,6 +340,156 @@ By converting the column to a set and removing the wildcard, we can count the nu
 <p>Part 2 is incredibly simple, asking us to treat the entire puzzle input as a single barcode, instead of many small ones. Since our algorithm is efficient, we don’t have to make any changes to it. Only the parser needs to change to return a singleton list of the one long barcode.</p>
 <p>The worst-case time complexity of this algorithm is <span class="math inline">\(O(n^2)\)</span>, since we have to iterate over the entire input for every value of <span class="math inline">\(n\)</span>. However, it ends up being speedy in practice because most of the given barcodes have minimal codes much shorter than their lengths.
 The <code>break</code> statement also helps, as we don’t need to loop over then entire table once we know that an early column rules out a certain code.</p>
+<p><a href="#table-of-contents">Back to top</a></p>
+<hr />
+<p><br></p>
+</section>
+</section>
+<section id="day-5" class="level1">
+<h1>Day 5</h1>
+<p><a href="https://adventofcode.com/2026/day/5">Puzzle Link</a><br />
+<a href="https://github.com/ThePineappleW/AdventOfCode/blob/c1d4272dc763de3ea5dda615a80523c584ec10e3/src/aoc/y2026/day5.py">Solution</a></p>
+<section id="python-4" class="level3">
+<h3>Python</h3>
+<p>Day 5 is a puzzle with a much shorter input than usual. The setup is that we have a “fancy” microwave with a handful of buttons, represented as text.
+Each button has some effect on the current microwave timer when pushed, transforming the displayed time. For Part 1, the goal is to count all of the different times that can be displayed with up to three button presses, starting at 0.</p>
+<section id="choosing-a-data-structure" class="level4">
+<h4>Choosing a Data Structure:</h4>
+<p>Most solutions to this puzzle will follow a similar theme. However, the decision of how to represent each button can greatly affect the ergonomics of the solution.</p>
+<p>There are six kinds of buttons:</p>
+<ol type="1">
+<li><code>[N]</code>: Append <code>N</code> to the current time.</li>
+<li><code>[bksp]</code>: Delete the last digit of the current time.</li>
+<li><code>[*N]</code>: Multiply the current time by <code>N</code>.</li>
+<li><code>[/N]</code>: Divide the current time by <code>N</code>, rounded down.</li>
+<li><code>[A-&gt;B]</code>: Replace all instances of <code>A</code> digits in the current time with <code>B</code>.</li>
+<li><code>[oct]</code>: Convert the time to its <a href="https://en.wikipedia.org/wiki/Octal">octal</a> representation (and re-interpret it as an integer).</li>
+</ol>
+<p>Let’s think about the best way to represent these buttons in Python. Each one has two components: A bit of stored information (e.g. <code>N</code>), and a stored <em>behavior</em> that describes how to transform the microwave’s timer. That stored behavior seems like an <em>interface</em>, where each button object must support an <code>int -&gt; int</code> function. The stored information seems like a private class variable.</p>
+<p>So, one approach is to create a set of six subclasses, each of which implements the <code>transform_time()</code> method from the <code>Button</code> interface. However, do we really need new classes to store the private information? What if we instead stored that data <em>within the behavior</em>, as a closure? Under this scheme, we could represent each button as simply an <code>int -&gt; int</code> function (or a <code>Callable[[int], int]</code> in Python).</p>
+<p>For example, the button <code>[*5]</code> would just become <code>lambda time: time * 5</code>. This combines the stored information and behavior into a convenient single object. To convert a button representation into a <code>lambda</code> expression, we just need a factory function to construct the lambdas accordingly:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span> Button <span class="op">=</span> Callable[[<span class="bu">int</span>], <span class="bu">int</span>]</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> button_factory(button_text: <span class="bu">str</span>) <span class="op">-&gt;</span> Button:</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Takes in the content of a button, excluding the [ ], and produces the appropriate function.&quot;&quot;&quot;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">match</span> <span class="bu">list</span>(button_text):</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>        case [<span class="st">&quot;*&quot;</span>, n]:</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">lambda</span> value: value <span class="op">*</span> <span class="bu">int</span>(n)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>        case [<span class="st">&quot;/&quot;</span>, n]:</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">lambda</span> value: value <span class="op">//</span> <span class="bu">int</span>(n)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        case [a, <span class="st">&quot;-&quot;</span>, <span class="st">&quot;&gt;&quot;</span>, b]:</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">lambda</span> value: <span class="bu">int</span>(<span class="bu">str</span>(value).replace(a, b))</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>        case [<span class="st">&quot;o&quot;</span>, <span class="st">&quot;c&quot;</span>, <span class="st">&quot;t&quot;</span>]:</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">lambda</span> value: <span class="bu">int</span>(<span class="bu">oct</span>(value)[<span class="dv">2</span>:])</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>        case [<span class="st">&quot;b&quot;</span>, <span class="st">&quot;k&quot;</span>, <span class="st">&quot;s&quot;</span>, <span class="st">&quot;p&quot;</span>]:</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">lambda</span> value: value <span class="op">//</span> <span class="dv">10</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        case [n]:</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">lambda</span> value: value <span class="op">*</span> <span class="dv">10</span> <span class="op">+</span> <span class="bu">int</span>(n)</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> _:</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f&quot;Invalid button: [</span><span class="sc">{</span>button_text<span class="sc">}</span><span class="ss">]&quot;</span>)</span></code></pre></div>
+<p>Simple changes to the time can be implemented as math operations, while the more complex octal and replacement operations are easiest to implement as string manipulations.</p>
+<p>To parse the entire input, we can use a Regex pattern to capture only the text in between the brackets, and feed each to the factory.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse(f: TextIO) <span class="op">-&gt;</span> <span class="bu">list</span>[Button]:</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    button_pattern <span class="op">=</span> <span class="vs">r&quot;</span><span class="ch">\[</span><span class="kw">(</span><span class="dv">.</span><span class="op">{1,4}</span><span class="kw">)</span><span class="ch">\]</span><span class="vs">&quot;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    buttons <span class="op">=</span> []</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> group <span class="kw">in</span> re.findall(button_pattern, f.read()):</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        button <span class="op">=</span> button_factory(group)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>        buttons.append(button)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> buttons</span></code></pre></div>
+<p>It’s actually really important that we use a factory function, instead of just inserting the <code>match</code> block directly into the parsing loop. Python functions close over <em>bindings</em>, not values. Consider the following example:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>funcs <span class="op">=</span> []</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">3</span>):</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> <span class="kw">lambda</span> x: <span class="bu">print</span>(i)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    funcs.append(f)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;&gt;</span> <span class="cf">for</span> func <span class="kw">in</span> funcs:</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>        func()</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span></span></code></pre></div>
+<p>At call time, each function looks at the bindings in its closure to evaluate <code>i</code>. While the first function’s <code>i</code> was originally bound to <code>1</code>, this binding gets updated at each iteration. Thus, when we get to call time, <code>i</code> is bound to the value from the final iteration, <code>3</code>. Using a factory function like <code>button_factory()</code> overcomes this issue by creating a new binding space—the scope of the factory function iself—where the closed variable won’t be re-bound.</p>
+<p>Anyway, back to the problem.</p>
+</section>
+<section id="implementing-the-algorithm" class="level4">
+<h4>Implementing the Algorithm</h4>
+<p>My approach to this problem is pretty straightforward. At time step <span class="math inline">\(t\)</span>, We maintain a set of displayed times that we know we can create with <span class="math inline">\(t\)</span> button presses. For <span class="math inline">\(t=0\)</span>, this set is just the starting time: <span class="math inline">\(\{0\}\)</span>. At each successive step, for each button we need to try applying it to each possible time. This requires three loops: one for the steps, one for the buttons, and one for the times.</p>
+<p>We start with one observed time, <span class="math inline">\(0\)</span>. At the first step, we apply each of the <span class="math inline">\(n\)</span> buttons to this time, giving us <span class="math inline">\(n\)</span> new observed times. At the second step, we apply each of the button to each of the new times, giving us <span class="math inline">\(n^2\)</span> new observed times. We continue for each step, giving us an <span class="math inline">\(O(n^t)\)</span> runtime.</p>
+<blockquote>
+<p>This runtime is acceptable in practice because we use a set to avoid re-computing combinations of button presses that produce the same times. This is also why the value of <span class="math inline">\(n\)</span> is relatively small</p>
+</blockquote>
+<p>Putting it into Python is simple because each button is just a function that can be applied. At each step we generate a new set of observed times, and add them to the set of all the times we have seen so far:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> button_score(buttons: <span class="bu">list</span>[Button], max_steps: <span class="bu">int</span> <span class="op">=</span> <span class="dv">3</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Computes the numbers that can be obtained with &lt;= n button presses and sums them.</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    seen <span class="op">=</span> {<span class="dv">0</span>}</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(max_steps):</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>        current_step <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> button <span class="kw">in</span> buttons:</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> value <span class="kw">in</span> seen:</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>                current_step.add(button(value))</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>        seen <span class="op">|=</span> current_step</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(seen)</span></code></pre></div>
+<p>Success!</p>
+<p>Part 2 is a natural extension: what if we could use any number of button presses, while restricting the timer to four-digit numbers? An important detail is that if an button press <em>would</em> overflow the four digits, instead it has no effect.</p>
+<p>There are only a handful of changes to make. First, we add an optional <code>max_value</code> parameter to the function, to constrict the observed times.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> button_score(buttons: <span class="bu">list</span>[Button], max_steps: <span class="bu">int</span> <span class="op">=</span> <span class="dv">3</span>, max_value: <span class="bu">int</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    ...</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> button(value)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="kw">not</span> max_value) <span class="kw">or</span> result <span class="op">&lt;=</span> max_value:</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        current_step.add(result)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div>
+<p>Setting <code>max_value = 9999</code> will only allow numbers up to four digits.</p>
+<p>Second, we need to account for a potentially infinite number of steps. We can convert the <code>for</code> loop to a <code>while</code> loopm checking that the loop variable does not equal <code>max_steps</code> as the condition, before incremening it. This conveniently lets us loop forever if we set <code>max_steps</code> to <code>-1</code>.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> i <span class="op">!=</span> max_steps:</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    i <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div>
+<p>Since have a while loop, we need to be sure that the function will eventually terminate.
+Since there are only 10,000 non-negative 4-digit numbers, we know that there is an upper limit to the number of observable times.
+However, we can’t just halt once <code>seen</code> contains 10,000 items, as it is not guaranteed that we will observe every single time.</p>
+<p>The key observation is that eventually, we will have a step where we observe no new times. That is, each possible button press yields a time we have already observed. Since we push the same exact buttons at each step, reaching this point means that we can safely terminate the loop.</p>
+<p>To implement this, we just have to track the size of <code>seen</code> between steps. If there is ever a step where the size does not increase, we know that the function has converged, and we can safely report the sum.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(seen) <span class="op">==</span> previous_length:</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(seen)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    previous_length <span class="op">=</span> <span class="bu">len</span>(seen)</span></code></pre></div>
+<p>Putting it all together, we arrive at the following algorithm:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> button_score(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    buttons: <span class="bu">list</span>[Button], max_steps: <span class="bu">int</span> <span class="op">=</span> <span class="dv">3</span>, max_value: <span class="bu">int</span> <span class="op">|</span> <span class="va">None</span> <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Computes the numbers that can be obtained with &lt;= n button presses and sums them.</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="co">    To allow any number of buttons, use -1 for `max_steps`.</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co">    &quot;&quot;&quot;</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    seen <span class="op">=</span> {<span class="dv">0</span>}</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    previous_length <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">!=</span> max_steps:</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>        i <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>        current_step <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> button <span class="kw">in</span> buttons:</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> value <span class="kw">in</span> seen:</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>                result <span class="op">=</span> button(value)</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> (<span class="kw">not</span> max_value) <span class="kw">or</span> result <span class="op">&lt;=</span> max_value:</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>                    current_step.add(result)</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>        seen <span class="op">|=</span> current_step</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(seen) <span class="op">==</span> previous_length:</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="bu">sum</span>(seen)</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>            previous_length <span class="op">=</span> <span class="bu">len</span>(seen)</span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(seen)</span></code></pre></div>
+<p>Despite the daunting time complexity, this function runs on my input of <span class="math inline">\(n=6\)</span> buttons in 0.09 seconds. It takes 13 generations to converge: <span class="math inline">\(9^{13} = 2,541,865,828,329\)</span> possible observed times with no capping. By de-duplicating using a set, it only encounters <span class="math inline">\(8,680\)</span> unique values—much more computationally feasible!</p>
+<p><a href="#table-of-contents">Back to top</a></p>
+</section>
 </section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
