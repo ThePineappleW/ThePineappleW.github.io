@@ -236,7 +236,14 @@ main = do
       route idRoute
       compile compressJsCompiler
 
-    match (fromList ["about.md", "404.md"]) $ do
+    match (fromList ["other.md", "404.md"]) $ do
+      route $ setExtension "html"
+      compile $
+        pandocCompiler'
+          >>= loadAndApplyTemplate "templates/default.html" defaultContext'
+          >>= relativizeUrls
+
+    match "misc/**.md" $ do
       route $ setExtension "html"
       compile $
         pandocCompiler'

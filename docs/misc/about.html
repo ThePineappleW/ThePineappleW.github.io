@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emery Jacobowitz - About Me</title>
+    <link rel="stylesheet" href="../css/default.css" />
+    <link rel="stylesheet" href="../css/syntax.css" />
+    <link rel="stylesheet" href="../css/crosswords.css" />
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script type="text/javascript" src="../js/searchbar.js"></script>
+    <script>
+      // Triple-click to highlight code blocks. Stolen from Eric Wastl (adventofcode.com).
+      window.addEventListener("click", function (e, s, r) {
+        if (e.detail === 3) {
+          const codeElement = e.target.closest("pre");
+          console.log(e.target);
+          console.log(codeElement);
+          console.log("\n");
+          if (codeElement) {
+            s = window.getSelection();
+            s.removeAllRanges();
+            r = document.createRange();
+            r.selectNodeContents(codeElement);
+            s.addRange(r);
+          }
+        }
+      });
+    </script>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"><link rel="shortcut icon" href="../images/favicons/favicon32.png"><link rel="apple-touch-icon-precomposed" sizes="144x144" href="../images/favicons/favicon144.png"><link rel="apple-touch-icon-precomposed" sizes="114x114" href="../images/favicons/favicon114.png"><link rel="apple-touch-icon-precomposed" sizes="72x72" href="../images/favicons/favicon72.png"><link rel="apple-touch-icon-precomposed" sizes="57x57" href="../images/favicons/favicon57.png">
+  </head>
+  <body>
+    <header style="
+        display: grid;
+        grid-template-columns: 4fr 10fr 1fr 1fr;
+        grid-template-areas: &quot;logo nav . search &quot;;
+      ">
+      <div class="logo" style="grid-area: logo">
+        <a href="../"> Emery Jacobowitz </a>
+      </div>
+      <nav style="grid-area: nav">
+        <!-- <a href="/">Home</a> -->
+        <a href="../blog.html">Blog</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../puzzles.html">Puzzles</a>
+        <a href="../other.html">Other</a>
+      </nav>
+      <div class="searchbar-container" style="grid-area: search">
+        <form action="/search.html" method="get" style="display: flex">
+  <input type="text" name="q" placeholder="Search..." autocomplete="off" style="min-width: 20px; flex: 1 1 auto" />
+  <button type="submit">🔎︎</button>
+</form>
+
+      </div>
+    </header>
+
+    <main role="main"><section id="bio" class="level2">
+<h2>Bio</h2>
+<p>I grew up in the NYC metro area, but now I live in Boston, MA. I am currently getting a Master’s degree in Computational Linguistics at Brandeis University. I’m looking for work after graduation—if anything on this site is interesting to you, please reach out!</p>
+<p>I have been interested in language since high school, when I learned to love the cases and declensions of Latin. One one occasion, my teacher, himself a Semitist, demonstrated how the Latin <em>fīlius</em> ‘son’ became the Spanish <em>hijo</em>. It fascinated me that not only could we <a href="https://en.wikipedia.org/wiki/Phonology">systematically describe speech sounds</a>, but we could use use these descriptions and some clever observations to predict how words would change over thousands of years. I’ve been a language lover ever since.</p>
+<p>I got my BS in CS and Linguistics at Northeastern University in Boston, and later ended up at Brandeis for my MS. Along the way I picked up several internships, working both at a language technology company and in a neurosurgery research lab.</p>
+</section>
+<section id="hobbies" class="level2">
+<h2>Hobbies</h2>
+<section id="games" class="level3">
+<h3>Games</h3>
+<p>I am fond of word games, in particular constructing and solving <a href="../puzzles.html">crossword puzzles</a>.
+I’m also a sucker for daily puzzle games such as Wordle and the NYT crosswords, as well as trivia games like
+<a href="https://catfishing.net">Catfishing.net</a>, <a href="https://lingule.xyz">Lingule</a></p>
+<p>While I don’t have too much time for video games nowadays, I still play a decent amount of <a href="https://en.wikipedia.org/wiki/Civilization_VI">Sid Meier’s Civilization VI</a> and <a href="https://en.wikipedia.org/wiki/Team_Fortress_2">TF2</a>. I’m also a big fan of indie games like <a href="https://en.wikipedia.org/wiki/Noita_(video_game)">Noita</a>, <a href="https://en.wikipedia.org/wiki/Slay_the_Spire">Slay the Spire</a>, and of course <a href="../posts/2025-11-30-minecraft-server.html">Minecraft</a>.</p>
+<p>I play <a href="https://en.wikipedia.org/wiki/Magic:_The_Gathering">Magic: The Gathering</a> with friends when I get the chance. Nowadays I mostly play commander; my favorite deck is Simic <a href="../posts/2026-09-08-k_and_t.html">Kydele and Thrasios</a>.</p>
+</section>
+<section id="books" class="level3">
+<h3>Books</h3>
+<p>Some of my favorite fiction authors include <a href="https://en.wikipedia.org/wiki/Jorge_Luis_Borges">Jorge Luis Borges</a> and <a href="https://en.wikipedia.org/wiki/Italo_Calvino">Italo Calvino</a>. One of my favorite novels of all time is <a href="https://en.wikipedia.org/wiki/Dictionary_of_the_Khazars">Dictionary of the Khazars</a> by Milohrad Pavić, on which I have based an in-progress Dungeons and Dragons campaign.</p>
+</section>
+</section></main>
+
+    <footer>
+      Site proudly generated by
+      <a href="http://jaspervdj.be/hakyll">Hakyll</a>
+    </footer>
+  </body>
+  <script type="text/javascript" src="../js/interlinear.js"></script>
+  <script type="text/javascript" src="../js/mtg.js"></script>
+</html>
